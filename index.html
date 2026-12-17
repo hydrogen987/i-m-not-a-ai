@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="NOT AN AI 是一个以人类身份验证为主题的闯关游戏。当前开放序章入口，以及字符验证、井字棋、蔬菜图片、视觉记忆与谋杀推理五关。"
+    />
+    <meta name="theme-color" content="#f5f3ed" />
+    <meta property="og:title" content="NOT AN AI — 一场证明你不是 AI 的游戏" />
+    <meta
+      property="og:description"
+      content="算法越来越像人，人却越来越像算法。先做一个简单的声明，然后一关一关地证明自己。"
+    />
+    <meta property="og:type" content="website" />
+    <title>NOT AN AI — 一场证明你不是 AI 的游戏</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <!-- 更新样式或脚本时同步修改这里的版本号，避免浏览器继续使用旧缓存。 -->
+    <link rel="stylesheet" href="css/style.css?v=0.6.2" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="NOT AN AI，返回首页">
+          <img class="brand__mark" src="assets/mark.svg" alt="" width="32" height="32" />
+          <span class="brand__wordmark">
+            <span class="brand__name">NOT AN AI</span>
+            <span class="brand__sub">HUMAN VERIFICATION BUREAU</span>
+          </span>
+        </a>
+
+        <div class="site-header__actions">
+          <span class="stage-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            CHAPTER 00 / 序章
+          </span>
+          <button class="text-button" type="button" data-open-about>
+            游戏说明
+            <span class="text-button__mark" aria-hidden="true">?</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="site-main">
+        <section class="intro" aria-labelledby="page-title">
+          <h1 class="hero-title" id="page-title">
+            <span>I&rsquo;M NOT</span>
+            <span>AN <span class="hero-title__accent">AI</span></span>
+          </h1>
+
+          <article class="verify-card" aria-labelledby="verify-title">
+            <div class="verify-card__bar">
+              <span class="verify-card__bar-label">
+                <span class="bar-dot" aria-hidden="true"></span>
+                HUMAN VERIFICATION / 人类验证
+              </span>
+              <span class="verify-card__bar-code">FORM 000</span>
+            </div>
+
+            <div class="verify-card__body">
+              <p class="card-kicker">BEFORE WE BEGIN / 在真正开始之前</p>
+              <h2 id="verify-title">你确定自己是人类吗？</h2>
+              <p class="card-copy">先勾选这个框。真正的验证从下一屏开始。</p>
+
+              <form class="verify-form" id="verify-form" novalidate>
+                <label class="consent" for="human-check">
+                  <input class="consent__input" id="human-check" name="human-check" type="checkbox" />
+                  <span class="consent__box" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" focusable="false">
+                      <path d="M4.1 10.4 8 14.1 15.9 5.7" />
+                    </svg>
+                  </span>
+                  <span class="consent__copy">
+                    <strong>我不是 AI。</strong>
+                    <small>I&rsquo;m not an AI.</small>
+                  </span>
+                  <span class="consent__status" data-check-status aria-live="polite">UNVERIFIED</span>
+                </label>
+
+                <button class="primary-button" id="start-button" type="submit" disabled>
+                  <span>进入验证</span>
+                  <span class="primary-button__arrow" aria-hidden="true">→</span>
+                </button>
+              </form>
+
+              <div class="card-meta">
+                <span>无需登录</span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span>不上传数据</span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span><span data-installed-count>05</span> 个关卡已安装</span>
+              </div>
+            </div>
+
+            <span class="human-stamp" aria-hidden="true">
+              HUMAN<br />
+              <em>PROBABLY</em>
+            </span>
+          </article>
+
+          <p class="build-note">
+            <span class="build-note__marker" aria-hidden="true"></span>
+            第 1–5 关已开放
+            <span class="build-note__slash" aria-hidden="true">/</span>
+            更多关卡制作中
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>HUMAN VERIFICATION BUREAU · EST. 2026</p>
+        <p class="site-footer__center">
+          <span class="status-light" aria-hidden="true"></span>
+          MADE BY A HUMAN. MOST LIKELY.
+        </p>
+        <p>LOCAL TIME <span id="clock">--:--:--</span> CST</p>
+      </footer>
+    </div>
+
+    <dialog class="journey" id="journey" tabindex="-1" aria-label="人类验证关卡">
+      <div class="journey__topbar">
+        <div class="journey__brand">
+          <img src="assets/mark.svg" alt="" width="24" height="24" />
+          <span>NOT AN AI</span>
+        </div>
+        <span class="journey__sequence" data-journey-sequence>LEVEL 01 / 05</span>
+        <button class="icon-button" type="button" data-close-journey aria-label="退出关卡并返回入口">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="m4 4 12 12M16 4 4 16" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="journey__main">
+        <div class="journey__inner">
+          <div class="game-stage" data-game-stage></div>
+
+          <div class="journey-done game-result" data-game-result hidden>
+            <span class="journey-done__stamp" aria-hidden="true">PROVISIONALLY HUMAN</span>
+            <p class="eyebrow eyebrow--small">CHALLENGE COMPLETE · 关卡完成</p>
+            <h2 class="journey-done__title" id="journey-done-title" tabindex="-1">
+              <span data-result-headline>第五关通过。</span>
+              <span>大概。</span>
+            </h2>
+            <p class="journey-done__copy">
+              你通过了目前的所有验证。<br />
+              下一关还在制作中。
+            </p>
+            <div class="journey-done__actions">
+              <button class="primary-button primary-button--compact" type="button" data-close-journey>
+                <span>回到入口</span>
+                <span class="primary-button__arrow" aria-hidden="true">↩</span>
+              </button>
+              <button class="secondary-button" type="button" data-replay>再玩一次</button>
+            </div>
+            <p class="journey-done__build">
+              CHALLENGES CLEARED
+              <span><span data-completed-count>05</span> / <span data-installed-count>05</span></span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey__footer">
+        <span>ALL CHECKS RUN LOCALLY</span>
+        <span>NO DATA LEAVES THIS BROWSER</span>
+      </div>
+    </dialog>
+
+    <template id="level-captcha-template">
+      <div class="captcha-stage">
+        <h2 class="sr-only" data-level-title tabindex="-1">字符验证</h2>
+        <p
+          class="sr-only"
+          id="captcha-feedback"
+          data-captcha-feedback
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div class="captcha-bare">
+          <div class="captcha-canvas-wrap" data-captcha-frame>
+            <canvas
+              class="captcha-canvas"
+              id="captcha-canvas"
+              width="960"
+              height="312"
+              role="img"
+              aria-label="包含四个扭曲字母或数字的验证码图片"
+            ></canvas>
+            <button class="captcha-refresh" type="button" data-captcha-refresh aria-label="更换验证码">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M16.2 8.1A6.5 6.5 0 1 0 16 12.4" />
+                <path d="M16.2 4.1v4.3h-4.3" />
+              </svg>
+            </button>
+          </div>
+
+          <form class="captcha-form" data-captcha-form novalidate>
+            <label class="sr-only" for="captcha-input">验证码</label>
+            <div class="captcha-form__row">
+              <input
+                class="captcha-input"
+                id="captcha-input"
+                name="captcha-input"
+                type="text"
+                inputmode="text"
+                maxlength="4"
+                autocomplete="off"
+                autocapitalize="characters"
+                autocorrect="off"
+                spellcheck="false"
+                aria-describedby="captcha-feedback"
+              />
+              <button class="captcha-submit" type="submit" disabled>验证</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </template>
+
+    <template id="level-tic-tac-toe-template">
+      <div class="ttt-stage">
+        <h2 class="sr-only" data-level-title tabindex="-1">井字棋</h2>
+        <p class="sr-only" data-ttt-status role="status" aria-live="polite"></p>
+
+        <div class="ttt-board ttt-board--bare" role="group" aria-label="井字棋棋盘">
+          <button class="ttt-cell" type="button" data-ttt-cell="0" aria-label="左上角，空" disabled></button>
+          <button class="ttt-cell" type="button" data-ttt-cell="1" aria-label="上方中间，空" disabled></button>
+          <button class="ttt-cell" type="button" data-ttt-cell="2" aria-label="右上角，空" disabled></button>
+          <button class="ttt-cell" type="button" data-ttt-cell="3" aria-label="左侧中间，空" disabled></button>
+          <button class="ttt-cell" type="button" data-ttt-cell="4" aria-label="中间，空" disabled></button>
+          <button class="ttt-cell" type="button" data-ttt-cell="5" aria-label="右侧中间，空" disabled></button>
+          <button class="ttt-cell" type="button" data-ttt-cell="6" aria-label="左下角，空" disabled></button>
+          <button class="ttt-cell" type="button" data-ttt-cell="7" aria-label="下方中间，空" disabled></button>
+          <button class="ttt-cell" type="button" data-ttt-cell="8" aria-label="右下角，空" disabled></button>
+        </div>
+      </div>
+    </template>
+
+    <template id="level-vegetable-template">
+      <div class="veg-stage">
+        <h2 class="sr-only" data-level-title tabindex="-1">蔬菜图片验证</h2>
+        <p class="sr-only" data-veg-status role="status" aria-live="polite"></p>
+
+        <div class="veg-captcha">
+          <div class="veg-prompt" lang="en">
+            <p class="veg-prompt__lead">Select all the squares with a</p>
+            <p class="veg-prompt__word">Vegetable</p>
+          </div>
+
+          <div class="veg-grid" data-veg-grid role="group" aria-label="Select all the squares with a vegetable"></div>
+
+          <div class="veg-actions">
+            <button class="veg-refresh" type="button" data-veg-refresh aria-label="重新排列图片">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M16.2 8.1A6.5 6.5 0 1 0 16 12.4" />
+                <path d="M16.2 4.1v4.3h-4.3" />
+              </svg>
+            </button>
+            <button class="veg-verify" type="button" data-veg-verify disabled>Verify</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="level-memory-template">
+      <div class="memory-stage">
+        <h2 class="sr-only" data-level-title tabindex="-1">视觉记忆</h2>
+        <p class="sr-only" data-memory-status role="status" aria-live="polite"></p>
+
+        <div class="memory-shell">
+          <div class="memory-hud">
+            <span class="memory-title">Visual Memory</span>
+            <span class="memory-level">LEVEL <span data-memory-level>1</span> / 8</span>
+            <span class="memory-lives" data-memory-lives role="img" aria-label="剩余 3 条命">
+              <span class="memory-lives__label" aria-hidden="true">LIVES</span>
+              <span class="memory-life" data-memory-life aria-hidden="true"></span>
+              <span class="memory-life" data-memory-life aria-hidden="true"></span>
+              <span class="memory-life" data-memory-life aria-hidden="true"></span>
+            </span>
+          </div>
+
+          <p class="memory-prompt" data-memory-prompt>Memorize the squares</p>
+
+          <div
+            class="memory-grid"
+            data-memory-grid
+            data-phase="idle"
+            role="group"
+            aria-label="视觉记忆方格"
+          ></div>
+        </div>
+      </div>
+    </template>
+
+    <template id="level-case-template">
+      <div class="case-stage" data-case data-case-view="intro">
+        <h2 class="sr-only" data-level-title tabindex="-1">雨夜钟表铺</h2>
+        <p class="sr-only" data-case-status role="status" aria-live="polite"></p>
+
+        <section class="case-intro" data-case-screen="intro" aria-labelledby="case-intro-title">
+          <div class="case-intro__copy">
+            <p class="case-kicker">CASE FILE 05 · 23:47</p>
+            <h3 class="case-title" id="case-intro-title">雨夜钟表铺</h3>
+            <p class="case-intro__lead">钟表匠霍闻死在工坊里。七名嫌疑人各留下了一句证词。</p>
+            <p class="case-intro__body">
+              你是负责此案的侦探。根据证词，把所有人安置到案发时的位置，<br />
+              找出唯一与死者独处一室的凶手。
+            </p>
+            <button class="case-button case-button--primary" type="button" data-case-next="rules">
+              查看规则
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="case-intro__art" aria-hidden="true">
+            <svg viewBox="0 0 360 300" focusable="false">
+              <path
+                d="M42 258c38 23 233 24 280-2"
+                fill="none"
+                stroke="#1d1a16"
+                stroke-width="5"
+                stroke-linecap="round"
+                opacity=".18"
+              />
+              <g transform="rotate(-7 170 145)">
+                <rect x="38" y="28" width="264" height="236" rx="9" fill="#e7d4ad" stroke="#1e1a15" stroke-width="4" />
+                <rect
+                  x="49"
+                  y="40"
+                  width="242"
+                  height="212"
+                  rx="4"
+                  fill="none"
+                  stroke="#1e1a15"
+                  stroke-width="1.5"
+                  opacity=".45"
+                />
+                <circle cx="168" cy="146" r="103" fill="#2f4542" stroke="#1e1a15" stroke-width="7" />
+                <circle cx="168" cy="146" r="88" fill="#e7ce99" stroke="#1e1a15" stroke-width="5" />
+                <circle
+                  cx="168"
+                  cy="146"
+                  r="74"
+                  fill="none"
+                  stroke="#1e1a15"
+                  stroke-width="2"
+                  stroke-dasharray="2 12.7"
+                />
+                <circle cx="168" cy="146" r="69" fill="none" stroke="#1e1a15" stroke-width="1" opacity=".42" />
+                <g fill="#1e1a15" font-family="Georgia, serif" font-weight="700" font-size="16" text-anchor="middle">
+                  <text x="168" y="88">12</text>
+                  <text x="230" y="152">3</text>
+                  <text x="168" y="218">6</text>
+                  <text x="106" y="152">9</text>
+                </g>
+                <g stroke="#1e1a15" stroke-linecap="round">
+                  <line x1="168" y1="146" x2="158" y2="97" stroke-width="7" />
+                  <line x1="168" y1="146" x2="209" y2="183" stroke-width="5" />
+                  <line x1="168" y1="146" x2="133" y2="185" stroke="#a5422b" stroke-width="2" />
+                </g>
+                <circle cx="168" cy="146" r="8" fill="#1e1a15" />
+                <circle cx="168" cy="146" r="3" fill="#d5a53d" />
+                <circle cx="168" cy="146" r="86" fill="none" stroke="#c19133" stroke-width="2" />
+              </g>
+              <g transform="translate(248 190) rotate(12)">
+                <path d="M34 49 79 94" stroke="#1e1a15" stroke-width="20" stroke-linecap="round" />
+                <path d="M34 49 79 94" stroke="#a5422b" stroke-width="13" stroke-linecap="round" />
+                <circle cx="0" cy="0" r="51" fill="rgba(17,19,21,.14)" stroke="#1e1a15" stroke-width="10" />
+                <circle cx="0" cy="0" r="41" fill="rgba(235,221,189,.23)" stroke="#d5a53d" stroke-width="3" />
+                <path
+                  d="M-20-18A29 29 0 0 1 14-25"
+                  fill="none"
+                  stroke="#f4e8cf"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  opacity=".7"
+                />
+              </g>
+              <path
+                d="M59 79l-9-13M310 74l10-11M45 177l-13 3M280 42l7-12"
+                stroke="#a5422b"
+                stroke-width="3"
+                stroke-linecap="round"
+                opacity=".75"
+              />
+            </svg>
+          </div>
+        </section>
+
+        <section class="case-rules" data-case-screen="rules" hidden aria-labelledby="case-rules-title">
+          <header class="case-rules__head">
+            <p class="case-kicker">HOW TO PLAY</p>
+            <h3 class="case-title case-title--sub" id="case-rules-title" tabindex="-1">破案规则</h3>
+          </header>
+
+          <div class="case-rules__content">
+            <ol class="case-rules-list">
+              <li>
+                <span class="case-rules__num" aria-hidden="true">01</span>
+                <div>
+                  <h4>一行一人，一列一人</h4>
+                  <p>每个人都要放到现场上，死者也不例外。</p>
+                </div>
+              </li>
+              <li>
+                <span class="case-rules__num" aria-hidden="true">02</span>
+                <div>
+                  <h4>只能站在可占用格</h4>
+                  <p>只有椅子、长沙发和地毯可以站；其余物件所在格都不行。</p>
+                </div>
+              </li>
+              <li>
+                <span class="case-rules__num" aria-hidden="true">03</span>
+                <div>
+                  <h4>“旁边”的含意</h4>
+                  <p>上、下、左、右相邻，而且必须在同一个区域。斜角不算。</p>
+                </div>
+              </li>
+              <li>
+                <span class="case-rules__num" aria-hidden="true">04</span>
+                <div>
+                  <h4>“单独”的含意</h4>
+                  <p>“与某人单独待在同一区域”表示那个区域里只有他们两人。线索里提到的“人”包括死者。</p>
+                </div>
+              </li>
+              <li>
+                <span class="case-rules__num" aria-hidden="true">05</span>
+                <div>
+                  <h4>找出凶手</h4>
+                  <p>凶手是唯一与死者单独待在同一区域的人。所有人就位后提交答案。</p>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="case-controls" aria-labelledby="case-controls-title">
+              <h4 id="case-controls-title">调查手册</h4>
+              <ul>
+                <li><b>点选</b>角色卡，再<b>长按</b>格子放置。</li>
+                <li><b>重新放置</b>已放置的角色会移到新格；同行同列的可占用格自动打叉。</li>
+                <li><b>轻点</b>格子写下笔记，再点一次擦去。</li>
+                <li><b>打叉</b>标记不可能的格子；<b>擦除</b>清掉格中内容。</li>
+                <li>卡住时再点<b>提示</b>，可以逐条查看。</li>
+                <li>坐标从左上角数起：行在上，列在左。</li>
+              </ul>
+              <p class="case-controls__foot">不需要猜。每条线索都是真的。</p>
+            </aside>
+          </div>
+
+          <div class="case-rules__actions">
+            <button class="case-button case-button--primary" type="button" data-case-start>
+              <span data-case-start-label>开始调查</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="case-play" data-case-screen="play" hidden aria-labelledby="case-play-title">
+          <header class="case-play__head">
+            <div>
+              <p class="case-kicker">CASE FILE 05</p>
+              <h3 class="case-title case-title--play" id="case-play-title" tabindex="-1">雨夜钟表铺</h3>
+            </div>
+            <p class="case-count">已安置 <span data-case-count>0 / 8</span></p>
+          </header>
+
+          <div class="case-layout">
+            <aside class="case-suspects" aria-label="角色证词">
+              <div class="case-section-head">
+                <h4 class="case-section-title">嫌疑人</h4>
+                <span class="case-section-note">选人 · 按住格子约半秒放置</span>
+              </div>
+              <div class="case-people" data-case-people role="group" aria-label="选择角色"></div>
+            </aside>
+
+            <div class="case-center">
+              <div class="case-general">
+                <span class="case-general__label">通用线索</span>
+                <p>案发时，只有一个人坐在椅子上。</p>
+              </div>
+
+              <div
+                class="case-board"
+                data-case-board
+                role="group"
+                aria-label="案发现场，8 行 8 列"
+                aria-describedby="case-board-help"
+              ></div>
+              <p class="case-board-help sr-only" id="case-board-help">
+                选中角色后，按住格子约半秒即可放置；轻点格子则写笔记。已放置的角色再次放置会直接移到新格。方向键可以移动焦点，按回车放置，按空格写笔记。
+              </p>
+              <p class="case-message" data-case-message></p>
+            </div>
+
+            <aside class="case-tools" aria-label="调查工具">
+              <div class="case-tool-group">
+                <button class="case-tool" type="button" data-case-tool="x" aria-pressed="false">
+                  <span class="case-tool__symbol" aria-hidden="true">✕</span>
+                  打叉
+                </button>
+                <button class="case-tool" type="button" data-case-tool="erase" aria-pressed="false">
+                  <span class="case-tool__symbol" aria-hidden="true">◇</span>
+                  擦除
+                </button>
+                <button class="case-tool" type="button" data-case-undo disabled>
+                  <span class="case-tool__symbol" aria-hidden="true">↶</span>
+                  撤销
+                </button>
+              </div>
+
+              <button
+                class="case-tool case-tool--hint"
+                type="button"
+                data-case-hint
+                aria-expanded="false"
+                aria-controls="case-hint-panel"
+              >
+                <span class="case-tool__symbol" aria-hidden="true">?</span>
+                提示
+              </button>
+              <button class="case-tool case-tool--submit" type="button" data-case-submit disabled>
+                提交
+              </button>
+              <button class="case-rules-link" type="button" data-case-open-rules>查看规则</button>
+
+              <div class="case-hint" id="case-hint-panel" data-case-hint-panel hidden>
+                <div class="case-hint__head">
+                  <span class="case-hint__label">
+                    提示 <span data-case-hint-step>1</span> / <span data-case-hint-total>4</span>
+                  </span>
+                  <button class="case-hint__close" type="button" data-case-hint-close aria-label="收起提示">
+                    ×
+                  </button>
+                </div>
+                <p class="case-hint__text" data-case-hint-text></p>
+                <button class="case-hint__next" type="button" data-case-hint-next>下一条</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="case-solved" data-case-solved hidden aria-labelledby="case-solved-title">
+          <div class="case-solved__portrait" data-case-killer-portrait aria-hidden="true"></div>
+          <p class="case-kicker">CASE CLOSED · 真相大白</p>
+          <h3 class="case-title case-title--solved" id="case-solved-title" tabindex="-1">
+            凶手是<span data-case-killer>沈墨</span>。
+          </h3>
+          <p class="case-solved__copy" data-case-killer-copy></p>
+          <button class="case-button case-button--primary" type="button" data-case-finish>
+            结案
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
+      </div>
+    </template>
+
+    <dialog class="about" id="about-dialog" aria-labelledby="about-title">
+      <div class="about__bar">
+        <span>PROJECT NOTES / 游戏说明</span>
+        <button class="about__close" type="button" data-close-about aria-label="关闭游戏说明">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="m4 4 12 12M16 4 4 16" />
+          </svg>
+        </button>
+      </div>
+      <div class="about__body">
+        <p class="card-kicker">ABOUT THIS GAME / 关于这场验证</p>
+        <h2 id="about-title" tabindex="-1">这是一场关于「人」的验证。</h2>
+        <p>
+          这不是真正的 CAPTCHA，也不会判断你到底是不是 AI。它是一款以人类身份验证为题的闯关小游戏：用一系列越来越离谱的测试，来追问一件大家都说不清的事——你是人。
+        </p>
+        <p>
+          目前开放的是<strong>序章入口</strong>、<strong>第一关「字符验证」</strong>、<strong>第二关「井字棋」</strong>、<strong>第三关「蔬菜图片」</strong>、<strong>第四关「视觉记忆」</strong>与<strong>第五关「雨夜钟表铺」</strong>。更多关卡会随着制作进度一关一关出现。
+        </p>
+
+        <dl class="about__facts">
+          <div>
+            <dt>当前阶段</dt>
+            <dd>CHAPTER 05 / 雨夜钟表铺</dd>
+          </div>
+          <div>
+            <dt>已安装关卡</dt>
+            <dd><span data-installed-count>05</span> / <span data-total-levels>??</span></dd>
+          </div>
+          <div>
+            <dt>验证方式</dt>
+            <dd>人类直觉，大概</dd>
+          </div>
+          <div>
+            <dt>数据去向</dt>
+            <dd>不出你的浏览器</dd>
+          </div>
+        </dl>
+
+        <button class="secondary-button secondary-button--full" type="button" data-close-about>
+          知道了，回到入口
+        </button>
+      </div>
+    </dialog>
+
+    <noscript>
+      <div class="noscript">这场验证需要 JavaScript 才能继续。请启用它后再试。</div>
+    </noscript>
+
+    <script src="js/levels.js?v=0.6.2"></script>
+    <script src="js/levels/01-captcha.js?v=0.6.2"></script>
+    <script src="js/levels/02-tic-tac-toe.js?v=0.6.2"></script>
+    <script src="js/levels/03-vegetable.js?v=0.6.2"></script>
+    <script src="js/levels/04-memory.js?v=0.6.2"></script>
+    <script src="js/levels/05-case.js?v=0.6.2"></script>
+    <script src="js/app.js?v=0.6.2"></script>
+  </body>
+</html>
